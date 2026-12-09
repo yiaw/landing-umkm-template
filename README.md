@@ -1,6 +1,6 @@
 # Template Landing Page UMKM
 
-Template halaman usaha satu halaman untuk UMKM: katalog dan harga, keunggulan, jam buka, lokasi Google Maps, dan tombol WhatsApp. HTML, CSS, dan JavaScript biasa, tanpa build step dan tanpa gambar eksternal, jadi ringan dibuka di HP dan gratis dihosting.
+Template halaman usaha satu halaman untuk UMKM: katalog dan harga, keunggulan, jam buka, lokasi Google Maps, dan tombol WhatsApp. Tiap produk di katalog punya tombol "Pesan" sendiri yang membuka WhatsApp dengan teks sudah menyebut nama produk dan harganya, jadi pengunjung tidak perlu mengetik ulang. HTML, CSS, dan JavaScript biasa, tanpa build step dan tanpa gambar eksternal, jadi ringan dibuka di HP dan gratis dihosting.
 
 Usaha contoh di template ini ("Kedai Contoh Senja") bersifat fiktif, hanya untuk memperlihatkan tampilan. Nomor WhatsApp di dalamnya juga nomor placeholder, wajib diganti sebelum dipakai.
 
@@ -53,6 +53,14 @@ Domain sendiri bisa dipasang belakangan di kedua layanan itu, tidak wajib.
 - Tanpa foto produk, tampilannya murni CSS supaya ringan. Kalau mau menambah foto, tambahkan sendiri file gambarnya dan sesuaikan `index.html`.
 - Isi halaman dirender JavaScript dari `config.js`. Kalau JavaScript dimatikan di browser pengunjung, katalog dan jam buka tidak tampil.
 - Template ini tidak mengumpulkan data pengunjung. Tidak ada analitik dan tidak ada formulir.
+
+## Tes
+
+Render katalog (termasuk tombol pesan per produk) bisa dites tanpa browser, cukup Node.js:
+
+```bash
+node tes/render.test.mjs
+```
 
 ## Lisensi
 

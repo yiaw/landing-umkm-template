@@ -71,8 +71,30 @@
     harga.className = "produk-harga";
     harga.textContent = formatRupiah(produk.harga);
 
+    // Tombol pesan per produk: teks WhatsApp sudah menyebut nama
+    // produk dan harganya, jadi pemilik usaha langsung tahu
+    // pengunjung mau pesan apa tanpa tanya balik.
+    var pesanProduk =
+      "Halo, saya mau pesan " +
+      (produk.nama || "produk ini") +
+      " (" +
+      formatRupiah(produk.harga) +
+      "). Masih tersedia?";
+    var tombolPesan = document.createElement("a");
+    tombolPesan.className = "produk-pesan";
+    tombolPesan.textContent = "Pesan";
+    tombolPesan.href =
+      "https://wa.me/" + nomor + "?text=" + encodeURIComponent(pesanProduk);
+    tombolPesan.target = "_blank";
+    tombolPesan.rel = "noopener noreferrer";
+    tombolPesan.setAttribute(
+      "aria-label",
+      "Pesan " + (produk.nama || "produk ini") + " lewat WhatsApp"
+    );
+
     item.appendChild(info);
     item.appendChild(harga);
+    item.appendChild(tombolPesan);
     daftarKatalog.appendChild(item);
   });
 
