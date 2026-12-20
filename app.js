@@ -36,8 +36,17 @@
   teks("alamat", usaha.alamat);
   teks("footer-nama", usaha.nama);
 
-  // Tautan WhatsApp.
-  var nomor = String(usaha.whatsapp || "").replace(/[^0-9]/g, "");
+  // Tautan WhatsApp. Nomor dinormalisasi ke format internasional
+  // 62... karena wa.me tidak menerima awalan 0: pemilik usaha yang
+  // menulis 0812... atau 812... di config tetap dapat tautan yang
+  // benar, bukan wa.me/0812... yang rusak.
+  function normalisasiNomorWa(mentah) {
+    var angka = String(mentah || "").replace(/[^0-9]/g, "");
+    if (angka.indexOf("0") === 0) return "62" + angka.slice(1);
+    if (angka.indexOf("8") === 0) return "62" + angka;
+    return angka;
+  }
+  var nomor = normalisasiNomorWa(usaha.whatsapp);
   var pesan = encodeURIComponent(usaha.pesanWhatsapp || "Halo!");
   var tautanWa = "https://wa.me/" + nomor + "?text=" + pesan;
   ["cta-whatsapp", "wa-float"].forEach(function (id) {

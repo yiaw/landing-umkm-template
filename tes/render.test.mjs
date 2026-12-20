@@ -88,4 +88,43 @@ cek("tombol WhatsApp utama tetap memakai nomor placeholder", () => {
   assert.ok(perId.get("wa-float").href.startsWith("https://wa.me/6281200000000?text="));
 });
 
+// Nomor ditulis format lokal 08... (paling umum ditulis pemilik usaha)
+// harus tetap jadi tautan wa.me/62..., bukan wa.me/08... yang rusak.
+function renderDenganNomor(nomor) {
+  const perIdLokal = new Map();
+  const dokumenLokal = {
+    title: "",
+    documentElement: buatElemen("html"),
+    getElementById(id) {
+      if (!perIdLokal.has(id)) perIdLokal.set(id, buatElemen("div"));
+      return perIdLokal.get(id);
+    },
+    createElement: buatElemen,
+  };
+  const konteksLokal = vm.createContext({ window: {}, document: dokumenLokal, console });
+  vm.runInContext(readFileSync(join(root, "config.js"), "utf8"), konteksLokal);
+  konteksLokal.window.USAHA.whatsapp = nomor;
+  vm.runInContext(readFileSync(join(root, "app.js"), "utf8"), konteksLokal);
+  return perIdLokal;
+}
+
+cek("nomor format lokal 08 dinormalisasi ke 62", () => {
+  const hasil = renderDenganNomor("0812-0000-0000");
+  assert.ok(hasil.get("cta-whatsapp").href.startsWith("https://wa.me/6281200000000?text="));
+  const tombol = hasil
+    .get("daftar-katalog")
+    .children[0].children.find((c) => c.className === "produk-pesan");
+  assert.ok(tombol.href.startsWith("https://wa.me/6281200000000?text="));
+});
+
+cek("nomor format +62 dengan spasi tetap terbaca", () => {
+  const hasil = renderDenganNomor("+62 812-0000-0000");
+  assert.ok(hasil.get("cta-whatsapp").href.startsWith("https://wa.me/6281200000000?text="));
+});
+
+cek("nomor tanpa awalan 0/62 ditambah 62", () => {
+  const hasil = renderDenganNomor("81200000000");
+  assert.ok(hasil.get("cta-whatsapp").href.startsWith("https://wa.me/6281200000000?text="));
+});
+
 console.log(`\n${lolos} tes lolos`);

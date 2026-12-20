@@ -20,7 +20,7 @@ Semua isi halaman diatur dari satu file: `config.js`. File lain tidak perlu dise
 | `tagline` | Satu kalimat penjelas usaha |
 | `deskripsi` | Cerita singkat usaha, 2 sampai 3 kalimat |
 | `warnaAksen` | Warna utama halaman, format hex, contoh `"#166534"` |
-| `whatsapp` | Nomor WhatsApp format `62` + nomor tanpa 0 di depan. Contoh 0812-3456-7890 ditulis `"6281234567890"`. Nomor bawaan `6281200000000` adalah placeholder, ganti dengan nomormu |
+| `whatsapp` | Nomor WhatsApp usaha. Format `62` + nomor tanpa 0 di depan paling aman, contoh `"6281234567890"`, tapi ditulis `0812-3456-7890` atau `+62 812-3456-7890` juga otomatis dinormalisasi. Nomor bawaan `6281200000000` adalah placeholder, ganti dengan nomormu |
 | `pesanWhatsapp` | Teks yang sudah terisi saat pengunjung menekan tombol WhatsApp |
 | `katalog` | Daftar produk: `nama`, `harga` (angka rupiah), `catatan` (boleh dikosongkan). Tambah atau hapus baris sesuai kebutuhan |
 | `keunggulan` | Alasan orang mampir. Tulis yang benar-benar kamu lakukan, jangan mengarang klaim |

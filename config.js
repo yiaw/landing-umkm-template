@@ -22,6 +22,7 @@ window.USAHA = {
   // PENTING: 6281200000000 di bawah ini nomor PLACEHOLDER (contoh).
   // Ganti dengan nomor WhatsApp usaha kamu, format 62 + nomor tanpa 0 di depan.
   // Contoh: nomor 0812-3456-7890 ditulis "6281234567890".
+  // Ditulis "0812-3456-7890" pun otomatis dinormalisasi ke format 62.
   whatsapp: "6281200000000",
   pesanWhatsapp: "Halo, saya mau tanya-tanya dulu soal menu hari ini.",
 
