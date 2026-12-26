@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" width="96" alt="Logo Template Landing Page UMKM"></p>
+
 # Template Landing Page UMKM
 
 Template halaman usaha satu halaman untuk UMKM: katalog dan harga, keunggulan, jam buka, lokasi Google Maps, dan tombol WhatsApp. Tiap produk di katalog punya tombol "Pesan" sendiri yang membuka WhatsApp dengan teks sudah menyebut nama produk dan harganya, jadi pengunjung tidak perlu mengetik ulang. HTML, CSS, dan JavaScript biasa, tanpa build step dan tanpa gambar eksternal, jadi ringan dibuka di HP dan gratis dihosting.
