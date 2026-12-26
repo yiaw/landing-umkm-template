@@ -1,69 +1,84 @@
-<p align="center"><img src="assets/logo.svg" width="96" alt="Logo Template Landing Page UMKM"></p>
+<p align="center"><img src="assets/logo.svg" width="96" alt="Landing UMKM Template logo"></p>
 
-# Template Landing Page UMKM
+# Landing UMKM Template
 
-Template halaman usaha satu halaman untuk UMKM: katalog dan harga, keunggulan, jam buka, lokasi Google Maps, dan tombol WhatsApp. Tiap produk di katalog punya tombol "Pesan" sendiri yang membuka WhatsApp dengan teks sudah menyebut nama produk dan harganya, jadi pengunjung tidak perlu mengetik ulang. HTML, CSS, dan JavaScript biasa, tanpa build step dan tanpa gambar eksternal, jadi ringan dibuka di HP dan gratis dihosting.
+A mobile-first one-page landing template for small businesses, edited entirely from a single config file.
 
-Usaha contoh di template ini ("Kedai Contoh Senja") bersifat fiktif, hanya untuk memperlihatkan tampilan. Nomor WhatsApp di dalamnya juga nomor placeholder, wajib diganti sebelum dipakai.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![No build step](https://img.shields.io/badge/build-none-green)](#installation)
 
-## Cara pakai
+Catalog with prices, selling points, opening hours, a Google Maps location, and a WhatsApp button. Every product in the catalog has its own "Pesan" (order) button that opens WhatsApp with a message already naming the product and its price, so visitors never retype anything. Plain HTML, CSS, and JavaScript, with no build step and no external images, so it loads fast on a phone and hosts for free.
 
-1. Unduh atau clone repo ini.
-2. Buka `config.js`, ganti isinya dengan data usaha kamu (lihat bagian di bawah).
-3. Buka `index.html` di browser untuk melihat hasilnya. Selesai, tidak ada yang perlu diinstal.
+> Indonesian context: this template is built for Indonesian small businesses (UMKM), where orders commonly close over WhatsApp. The page content and config comments are in Indonesian, and prices are in rupiah. The example business in the template ("Kedai Contoh Senja") is fictional and only shows the layout. Its WhatsApp number is a placeholder and must be replaced before use.
 
-## Mengganti isi lewat config.js
+## Features
 
-Semua isi halaman diatur dari satu file: `config.js`. File lain tidak perlu disentuh.
+- One config file: all page content is set in `config.js`; no other file needs editing.
+- Product catalog with prices formatted automatically as rupiah (`15000` displays as `Rp15.000`).
+- A per-product WhatsApp order button with the product name and price pre-filled in the message.
+- WhatsApp number normalization: `6281234567890`, `0812-3456-7890`, and `+62 812-3456-7890` are all accepted.
+- Selling points, opening hours, address, and a Google Maps link.
+- A configurable accent color.
+- No external images and no visitor data collection: no analytics, no forms.
 
-| Isian | Keterangan |
-| --- | --- |
-| `nama` | Nama usaha, tampil besar di atas dan jadi judul tab browser |
-| `tagline` | Satu kalimat penjelas usaha |
-| `deskripsi` | Cerita singkat usaha, 2 sampai 3 kalimat |
-| `warnaAksen` | Warna utama halaman, format hex, contoh `"#166534"` |
-| `whatsapp` | Nomor WhatsApp usaha. Format `62` + nomor tanpa 0 di depan paling aman, contoh `"6281234567890"`, tapi ditulis `0812-3456-7890` atau `+62 812-3456-7890` juga otomatis dinormalisasi. Nomor bawaan `6281200000000` adalah placeholder, ganti dengan nomormu |
-| `pesanWhatsapp` | Teks yang sudah terisi saat pengunjung menekan tombol WhatsApp |
-| `katalog` | Daftar produk: `nama`, `harga` (angka rupiah), `catatan` (boleh dikosongkan). Tambah atau hapus baris sesuai kebutuhan |
-| `keunggulan` | Alasan orang mampir. Tulis yang benar-benar kamu lakukan, jangan mengarang klaim |
-| `jamBuka` | Rentang hari dan jam, satu baris per rentang |
-| `alamat` | Alamat usaha |
-| `tautanMaps` | Tautan Google Maps. Cara dapatnya: buka Google Maps, cari lokasi usaha, tekan Bagikan, salin tautannya |
+## Installation
 
-Harga ditulis angka saja, misalnya `15000`, dan tampil otomatis sebagai `Rp15.000`.
+1. Download or clone this repository.
+2. Open `config.js` and replace its contents with your business data (see Usage below).
+3. Open `index.html` in a browser to see the result. Done; there is nothing to install.
 
-## Deploy gratis
+### Deploy for free
 
-### GitHub Pages
+GitHub Pages:
 
-1. Buat repo baru di GitHub, unggah semua file di folder ini ke branch `main`.
-2. Buka repo, masuk Settings, lalu Pages.
-3. Pada "Build and deployment", pilih Source: Deploy from a branch, branch `main`, folder `/ (root)`, lalu Save.
-4. Tunggu sebentar, halamanmu live di `https://username.github.io/nama-repo/`.
+1. Create a new GitHub repository and upload all files in this folder to the `main` branch.
+2. Open the repository, go to Settings, then Pages.
+3. Under "Build and deployment", choose Source: Deploy from a branch, branch `main`, folder `/ (root)`, then Save.
+4. Wait a moment; your page is live at `https://username.github.io/repository-name/`.
 
-### Cloudflare Pages
+Cloudflare Pages:
 
-1. Masuk dashboard Cloudflare, pilih Workers & Pages, lalu Create, lalu Pages, lalu Upload assets.
-2. Beri nama proyek, unggah semua file di folder ini, lalu Deploy.
-3. Halamanmu live di `https://nama-proyek.pages.dev/`.
+1. Open the Cloudflare dashboard, choose Workers & Pages, then Create, then Pages, then Upload assets.
+2. Name the project, upload all files in this folder, then Deploy.
+3. Your page is live at `https://project-name.pages.dev/`.
 
-Domain sendiri bisa dipasang belakangan di kedua layanan itu, tidak wajib.
+A custom domain can be attached later on either service; it is not required.
 
-## Batasan
+## Usage
 
-- Satu halaman saja, tanpa keranjang belanja dan tanpa pembayaran online. Pemesanan diarahkan ke WhatsApp.
-- Tanpa foto produk, tampilannya murni CSS supaya ringan. Kalau mau menambah foto, tambahkan sendiri file gambarnya dan sesuaikan `index.html`.
-- Isi halaman dirender JavaScript dari `config.js`. Kalau JavaScript dimatikan di browser pengunjung, katalog dan jam buka tidak tampil.
-- Template ini tidak mengumpulkan data pengunjung. Tidak ada analitik dan tidak ada formulir.
+Everything is set in `config.js`:
 
-## Tes
+| Field | Description |
+|---|---|
+| `nama` | Business name, shown large at the top and used as the browser tab title |
+| `tagline` | One sentence describing the business |
+| `deskripsi` | A short story about the business, two to three sentences |
+| `warnaAksen` | Main page color as hex, for example `"#166534"` |
+| `whatsapp` | Business WhatsApp number. The `62` format without a leading 0 is safest, for example `"6281234567890"`, but `0812-3456-7890` and `+62 812-3456-7890` are normalized automatically. The default `6281200000000` is a placeholder; replace it with your number |
+| `pesanWhatsapp` | Pre-filled text when a visitor taps the WhatsApp button |
+| `katalog` | Product list: `nama`, `harga` (price as a rupiah number), `catatan` (note, may be empty). Add or remove rows as needed |
+| `keunggulan` | Reasons to visit. Write what you actually do; do not invent claims |
+| `jamBuka` | Opening days and hours, one row per range |
+| `alamat` | Business address |
+| `tautanMaps` | Google Maps link. To get one: open Google Maps, find the business, tap Share, and copy the link |
 
-Render katalog (termasuk tombol pesan per produk) bisa dites tanpa browser, cukup Node.js:
+## How it works
+
+`index.html` provides the page structure, `style.css` the mobile-first styling, and `app.js` renders the content from `config.js` into the page, including the catalog, per-product WhatsApp order links, and opening hours. Because rendering is done in JavaScript, the catalog and opening hours do not appear if a visitor has JavaScript disabled.
+
+Catalog rendering, including the per-product order buttons and WhatsApp number normalization, can be tested without a browser using Node.js:
 
 ```bash
 node tes/render.test.mjs
 ```
 
-## Lisensi
+## Limitations
 
-MIT, lihat file `LICENSE`. Boleh dipakai untuk usaha sendiri maupun klien, termasuk komersial.
+- One page only, with no shopping cart and no online payment. Ordering goes through WhatsApp.
+- No product photos; the layout is pure CSS to stay light. To add photos, add the image files yourself and adjust `index.html`.
+- Page content is rendered by JavaScript from `config.js`. With JavaScript disabled, the catalog and opening hours do not appear.
+- The template collects no visitor data. There is no analytics and no form.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Free to use for your own business or for clients, including commercially.
