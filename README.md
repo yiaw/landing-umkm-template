@@ -72,6 +72,16 @@ Catalog rendering, including the per-product order buttons and WhatsApp number n
 node tes/render.test.mjs
 ```
 
+## Checking your config before publishing
+
+The most common mistakes are in `config.js`, not in the code: the placeholder WhatsApp number left unchanged (order buttons then point to someone else's number), a price written as text `"15.000"` instead of the number `15000`, a non-hex accent color, or a duplicated product name. The checker reads `config.js` as text and reports these in plain language:
+
+```bash
+python3 tools/cek_config.py           # placeholder number is a warning
+python3 tools/cek_config.py --ketat   # strict: warnings also fail, use before a real deploy
+python3 tools/test_cek_config.py
+```
+
 ## Limitations
 
 - One page only, with no shopping cart and no online payment. Ordering goes through WhatsApp.
